@@ -109,7 +109,7 @@ tr.exportTo('tr.metrics.v8', function() {
    * - v8-gc-full-mark-compactor.
    */
   function addDurationOfTopEvents(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
       isNotForcedTopGarbageCollectionEvent,
       tr.metrics.v8.utils.topGarbageCollectionEventName,
       function(name, events) {
@@ -127,7 +127,7 @@ tr.exportTo('tr.metrics.v8', function() {
    * - v8-gc-total
    */
   function addTotalDurationOfTopEvents(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
       isNotForcedTopGarbageCollectionEvent,
       event => 'v8-gc-total',
       function(name, events) {
@@ -145,7 +145,7 @@ tr.exportTo('tr.metrics.v8', function() {
    * - v8-gc-full-mark-compactor-evacuate.
    */
   function addDurationOfSubEvents(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
       isNotForcedSubGarbageCollectionEvent,
       tr.metrics.v8.utils.subGarbageCollectionEventName,
       function(name, events) {
@@ -165,7 +165,7 @@ tr.exportTo('tr.metrics.v8', function() {
    * - v8-gc-full-mark-compactor_percentage_idle.
    */
   function addIdleTimesOfTopEvents(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
       isNotForcedTopGarbageCollectionEvent,
       tr.metrics.v8.utils.topGarbageCollectionEventName,
       function(name, events) {
@@ -181,7 +181,7 @@ tr.exportTo('tr.metrics.v8', function() {
    * - v8-gc-total_percentage_idle.
    */
   function addTotalIdleTimesOfTopEvents(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
       isNotForcedTopGarbageCollectionEvent,
       event => 'v8-gc-total',
       function(name, events) {
@@ -231,7 +231,7 @@ tr.exportTo('tr.metrics.v8', function() {
   }
 
   function addV8ExecuteMutatorUtilization(values, model) {
-    groupAndProcessEvents(model,
+    tr.metrics.v8.utils.groupAndProcessEvents(model,
         tr.metrics.v8.utils.isTopV8ExecuteEvent,
         event => 'v8-execute',
         function(name, events) {
@@ -267,29 +267,6 @@ tr.exportTo('tr.metrics.v8', function() {
               'v8-execute-mutator-utilization_min', value));
         }
     );
-  }
-
-  /**
-   * Filters events using the |filterCallback|, then groups events by the user
-   * the name computed using the |nameCallback|, and then invokes
-   * the |processCallback| with the grouped events.
-   * @param {Function} filterCallback Takes an event and returns a boolean.
-   * @param {Function} nameCallback Takes event and returns a string.
-   * @param {Function} processCallback Takes a name, and an array of events.
-   */
-  function groupAndProcessEvents(model, filterCallback,
-                                 nameCallback, processCallback) {
-    // Map: name -> [events].
-    var nameToEvents = {};
-    for (var event of model.getDescendantEvents()) {
-      if (!filterCallback(event)) continue;
-      var name = nameCallback(event);
-      nameToEvents[name] = nameToEvents[name] || [];
-      nameToEvents[name].push(event);
-    }
-    tr.b.iterItems(nameToEvents, function(name, events) {
-      processCallback(name, events);
-    });
   }
 
   return {
