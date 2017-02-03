@@ -72,10 +72,13 @@ Polymer({
     if (this.diagnostic.label) {
       rows.push(['label', this.diagnostic.label]);
     }
-    if (this.diagnostic.storyGroupingKeys &&
-        (tr.b.dictionaryLength(this.diagnostic.storyGroupingKeys) > 0)) {
+    if (this.diagnostic.storyGroupingKeys.size) {
       var gov = document.createElement('tr-ui-a-generic-object-view');
-      gov.object = this.diagnostic.storyGroupingKeys;
+      var obj = {};
+      for (var [key, value] of this.diagnostic.storyGroupingKeys) {
+        obj[key] = value;
+      }
+      gov.object = obj;
       rows.push(['grouping keys', gov]);
     }
     this.$.table.tableRows = rows;
