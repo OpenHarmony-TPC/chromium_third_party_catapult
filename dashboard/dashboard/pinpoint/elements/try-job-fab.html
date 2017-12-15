@@ -15,7 +15,7 @@ found in the LICENSE file.
 
 <link rel="import" href="/dashboard/pinpoint/elements/base-style.html">
 
-<dom-module id="try-job-fab">
+<dom-module id="patch-job-fab">
   <template>
     <style include="base-style">
       paper-input {
@@ -28,9 +28,9 @@ found in the LICENSE file.
     </style>
 
     <app-location route="{{route}}"></app-location>
-    <paper-fab id="try-fab" icon="forward" onclick="try_dialog.open()"></paper-fab>
+    <paper-fab id="try-fab" icon="forward" on-tap="openDialog"></paper-fab>
     <paper-tooltip for="try-fab" position="left">Test a patch</paper-tooltip>
-    <paper-dialog id="try_dialog" entry-animation="fade-in-animation" exit-animation="fade-out-animation" on-iron-overlay-canceled="handleClose">
+    <paper-dialog id="try_dialog" entry-animation="fade-in-animation" exit-animation="fade-out-animation">
       <h2>Test a patch with this configuration</h2>
       <div>
         <template is="dom-if" if="[[error]]">
@@ -48,7 +48,7 @@ found in the LICENSE file.
         </iron-form>
       </div>
       <div class="buttons">
-        <paper-button onclick="try_form.submit()">Start</paper-button>
+        <paper-button on-tap="submit">Start</paper-button>
       </div>
     </paper-dialog>
   </template>
@@ -56,7 +56,7 @@ found in the LICENSE file.
   <script>
     'use strict';
     Polymer({
-      is: 'try-job-fab',
+      is: 'patch-job-fab',
 
       properties: {
         error: Object,
@@ -75,7 +75,12 @@ found in the LICENSE file.
         return tuples;
       },
 
-      handleClose() {
+      openDialog() {
+        this.$.try_dialog.open();
+      },
+
+      submit() {
+        this.$.try_form.submit();
         // Add a delay for the exit animation.
         this.async(this.resetForm, 500);
       },
