@@ -8,8 +8,7 @@ steps:
 - name: 'gcr.io/cloud-builders/gcloud'
   dir: 'skia_bridge'
   args: [
-    app, versions, 'start', '-s', 'skia-bridge', '${_SERVICE_VERSION}',
-    skia-bridge.yaml,
+    app, versions, 'start', '-s', 'skia-bridge', '${_SERVICE_VERSION}'
   ]
 - name: 'gcr.io/cloud-builders/gcloud'
   id: 'Set traffic for skia-bridge service'
