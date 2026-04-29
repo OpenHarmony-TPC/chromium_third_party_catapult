@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "catapult",
+        "License": "BSD-3-Clause",
+        "License File": "LICENSE",
+        "Version Number": "a202c86635d505fa893d73bad1e220a66bb644e6",
+        "Owner": "huamengzheng@huawei.com",
+        "Upstream URL": "https://chromium.googlesource.com/catapult.git@a202c86635d505fa893d73bad1e220a66bb644e6",
+        "Description": "Chrome/Chromium性能工具集合"
+    }
+]
